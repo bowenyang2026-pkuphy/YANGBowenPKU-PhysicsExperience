@@ -1,0 +1,271 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,fancyhdr,lastpage,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={迈克尔逊干涉仪},pdfauthor={杨博文}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.18}
+\setlength{\tabcolsep}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 实验22\quad 迈克尔逊干涉仪}
+\fancyhead[R]{\small{杨博文}\quad{2600011318}}
+\fancyfoot[L]{\scriptsize 签名：\underline{\hspace{15mm}}}
+\fancyfoot[R]{\small\thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\large\bfseries},subsection={format=\normalsize\bfseries}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\reportsection}[1]{\Needspace{6\baselineskip}\refstepcounter{section}\section*{\thesection.\enspace #1}}
+\newcommand{\reportsubsection}[1]{\Needspace{4\baselineskip}\subsection{#1}}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{38mm}
+{\zihao{1}\bfseries 迈克尔逊干涉仪}\par\vspace{6mm}
+{\zihao{3}实验22\quad 实验报告}\par
+\vspace{10mm}
+{\large\rule[-2.1982pt]{0pt}{13.43016pt}}\par\vspace{3mm}
+{\large
+\linespread{1.0}\selectfont
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l}
+1.干涉仪的调节\\
+2.非定域圆条纹与椭圆条纹\\
+3.非定域直条纹与双曲条纹\\
+4.定域等倾条纹\\
+5.定域等厚条纹\\
+6.白光等厚条纹与零光程差位置\\
+7.红激光波长测量\\
+\#.进一步讨论\\
+\end{tabular}\par
+}
+\vspace{12mm}
+{\large
+\linespread{1.0}\selectfont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{c}
+{杨博文}\\
+北京大学物理学院\\
+学号：{2600011318}\\
+{四下5组4号}\\
+实验日期\quad{2026年11月26日}\\
+报告完成日期\quad{2026年11月28日}
+\end{tabular}
+}
+\end{center}
+
+\begingroup
+\raggedbottom
+\linespread{1.0}\selectfont
+\ctexset{section={beforeskip=6pt,afterskip=3pt},subsection={beforeskip=5pt,afterskip=3pt},subsubsection={beforeskip=5pt,afterskip=3pt}}
+\setlength{\parskip}{1pt}
+\setlength{\topsep}{4pt}
+\setlength{\partopsep}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\clearpage
+
+\reportsection{干涉仪的调节}
+\noindent\textbf{1.1}\quad 开启激光器，先粗调小孔屏和激光器的高度，使激光器出光口与小孔大致等高，俯仰角大致水平，并使光束基本入射至半透半反镜中心。\par
+\noindent\textbf{1.2}\quad 将小孔屏放至激光器近处，几乎紧贴激光器，调节激光器高度使出射光正穿过小孔。将小孔屏放至激光器较远处，再调节激光器高度使出射光正穿过小孔，可认为激光器已调至水平，且光束入射至半透半反镜中心。\par
+\noindent\textbf{1.3}\quad 暂不放扩束透镜，将定镜微调螺丝置于中间位置，使镜后三只粗调螺钉受力近似均匀。观察返回光斑，先调 $M_2$，使随它移动的一列中最亮的主斑返回 $P$；再用同样方法调 $M_1$。两组主斑回到同一孔时，两等效镜面已近似平行。\par
+\noindent\textbf{1.4}\quad 在 $P$ 与 $G_1$ 之间放短焦透镜，屏放在观察端，在两束光的重叠区内轻调 $M_2$ 的微调螺丝，直至出现清晰条纹。遮住一臂时条纹消失，可据此判定条纹由两臂叠加形成。\par
+
+\reportsection{非定域圆条纹与椭圆条纹}
+\reportsubsection{两相干虚点光源模型}
+短焦透镜的焦点经两臂成像，在观察端等效为两个相干虚点光源。取中点为原点，连线为 $Z$ 轴，令 $S_1=(0,0,c)$、$S_2=(0,0,-c)$。对 $P=(X,Y,Z)$ 有
+\begin{align*}
+r_1&=\sqrt{X^2+Y^2+(Z-c)^2},
+&
+r_2&=\sqrt{X^2+Y^2+(Z+c)^2},
+&
+\Delta&=r_2-r_1,\\
+I&=I_1+I_2+2\sqrt{I_1I_2}\cos\left(\frac{2\pi\Delta}{\lambda}+\varphi_0\right).
+\end{align*}
+取 $\varphi_0=0$ 推导条纹位置，则亮、暗纹分别满足 $\Delta=k\lambda$ 和 $\Delta=(k+1/2)\lambda$。对 $|\Delta|=2a$、$0<a<c$，由到两焦点的距离之差为常数得到
+\begin{equation}
+\boxed{\frac{Z^2}{a^2}-\frac{X^2+Y^2}{b^2}=1},\qquad b^2=c^2-a^2.
+\label{eq:hyperboloid}
+\end{equation}
+这是双叶旋转双曲面，正、负光程差分别对应一叶。零光程差面为 $Z=0$。屏上的条纹由观察平面与这些曲面相截得到。
+
+\Needspace{8\baselineskip}
+\reportsubsection{圆条纹的调节、半径和间距}
+令 $M_1$ 与 $M_2'$ 平行，再将屏摆正，使屏法线沿两虚源连线。两虚源间距为 $2d$，$d$ 为等效镜间距。把圆心调进视场后，平移 $M_1$ 使环数适中。在屏面 $Z=L$ 上，第 $k$ 级亮环的精确半径为
+\begin{equation}
+r_k^2=(d^2-a_k^2)\left(\frac{L^2}{a_k^2}-1\right),
+\qquad a_k=\frac{k\lambda}{2}.
+\end{equation}
+对光程差作一阶展开，再取近轴条件 $r\ll L$，得到
+\begin{align}
+\Delta
+&=\sqrt{(L+d)^2+r^2}-\sqrt{(L-d)^2+r^2}
+\simeq\frac{2Ld}{\sqrt{L^2+r^2}}
+\simeq2d-\frac{dr^2}{L^2}.
+\end{align}
+相邻亮环的径向间距为
+\begin{equation}
+\Delta r_n\simeq\frac{L^2\lambda}{d(r_{n+1}+r_n)}.
+\end{equation}
+
+\noindent\textbf{吞吐与疏密。}\ 固定屏，转动粗调手轮，跟踪同一亮环并观察圆心。增大 $d$ 时，同一级圆环外扩，中心吐出新环；减小 $d$ 时，圆环内缩并在中心被吞入。固定 $d$ 时，环越靠外越细密。中心光程差每变化 $\lambda$ 对应一个完整吞吐周期，动镜位移量为 $\lambda/2$。
+
+以 $D$ 表示两臂有符号长度差，$d=|D|$。同向扫过等光程位置时，$d$ 先减小再增大，对应吞入、视场趋于均匀、再吐出的次序。
+
+\reportsubsection{椭圆条纹及统一截线方程}
+在圆纹状态下，固定光屏并微转 $M_2$ 的方位螺丝，使两虚源连线偏离屏法线。也可固定镜位，小幅转动屏面。
+
+\[
+X=x\cos\theta-L\sin\theta,\qquad Y=y,\qquad Z=x\sin\theta+L\cos\theta.
+\]
+代入式\eqref{eq:hyperboloid}，得
+\begin{equation}
+Ax^2-\frac{y^2}{b^2}+Bx+C=0,
+\label{eq:conic}
+\end{equation}
+\begin{align*}
+A&=\frac{c^2\sin^2\theta-a^2}{a^2b^2},
+&
+B&=2L\sin\theta\cos\theta\left(\frac1{a^2}+\frac1{b^2}\right),
+&
+C&=L^2\left(\frac{\cos^2\theta}{a^2}-\frac{\sin^2\theta}{b^2}\right)-1.
+\end{align*}
+令 $x_0=-B/(2A)$，$Q=C-B^2/(4A)$。当 $A<0$ 且 $Q>0$，配方得椭圆的半轴平方 $p^2=-Q/A$、$q^2=b^2Q$。于是
+\begin{equation}
+e^2=1-\frac{q^2}{p^2}=1+Ab^2,\qquad
+\boxed{e=\frac{c|\sin\theta|}{a}},\qquad
+a=\frac{|k|\lambda}{2}.
+\end{equation}
+\reportsection{非定域直条纹与双曲条纹}
+\reportsubsection{双曲条纹的调节与方程}
+保持点源照明。由椭圆状态继续小幅改变定镜方位，同时移动 $M_1$ 以减小虚源的纵向间隔，使两虚源连线偏离屏法线的程度增大。式\eqref{eq:conic} 化为
+\[
+\frac{(x-x_0)^2}{p^2}-\frac{y^2}{q^2}=1,\qquad
+p^2=-\frac{Q}{A},\quad q^2=-b^2Q.
+\]
+\reportsubsection{严格直纹与小视场直纹}
+将动镜移到近等光程位置，保留定镜的小倾角，使虚源连线近似平行于屏。在中央小视场可观察近似平行的条纹；扩大观察范围可检查两侧纹线的曲率。严格的零光程差面是两虚源的中垂面 $Z=0$，它与倾斜屏的交线为
+\[
+x=-L\cot\theta \quad(\sin\theta\ne0),\qquad
+\theta=\frac\pi2\ \text{时}\ x=0.
+\]
+在距离 $L$ 基本不变时，虚源横向间隔增加使条纹变密。有限屏距下，邻近的非零级条纹有小的双曲线曲率。
+
+\reportsection{定域等倾条纹}
+\reportsubsection{扩展光源和定域位置}
+将点源圆环调至较粗疏，此时光程差较小，在扩束透镜与分束板之间插入毛玻璃，且毛玻璃靠近干涉仪，置于干涉仪底座上，形成单色扩展源。扩展源可视为多个独立源点，各源点在两臂产生的干涉图样按光强叠加。等效镜平行时，具有同一出射倾角 $i$ 的两束光具有同一光程差。这些条纹在无穷远清晰，实际可用会聚透镜的后焦面接收。调节 $M_2$ 方位，使两等效镜面更接近平行。平移已对焦到无穷远的视点时，若圆心只随视点移动，环径基本不变且中心没有吞吐，可判别已调成等倾环。
+
+\reportsubsection{半径与吞吐}
+两等效镜面平行且玻璃光程已补偿时，沿使 $d$ 增大的方向移动动镜，同一级环外扩，中心吐环；反之，同一级环内缩，中心吞环。固定镜位时内环较疏、外环较密。
+
+\reportsection{定域等厚条纹}
+\reportsubsection{调节方法与条纹变化}
+保留毛玻璃照明，将 $M_1$ 移向等光程位置。转动 $M_2$ 的微调螺丝，使 $M_1$ 和 $M_2'$ 形成小夹角 $\alpha$。将观察系统对焦在镜面附近，平移动镜，使弯曲纹向圆心方向移动并在视场内变直。
+
+\reportsubsection{空气劈尖公式}
+令 $x$ 垂直于楔棱，$h(x)=h_0+x\tan\alpha$ 是有符号的等效空气层厚度。近垂直入射时
+\[
+\Delta(x)\simeq 2(h_0+x\tan\alpha),\qquad
+\boxed{p=\frac{\lambda}{2|\tan\alpha|}}.
+\]
+因此等厚纹近似平直，平行于楔棱。增大 $|\alpha|$ 时条纹变密。在夹角固定的情况下，设动镜平移使 $h_0$ 改变 $\Delta h_0$，
+\[
+\Delta x_k=-\frac{\Delta h_0}{\tan\alpha}.
+\]
+动镜平移改变条纹位置，局部纹距近似保持不变。越过近零光程差位置时，预期看到弯纹变直再向另一侧弯曲。
+
+\reportsection{白光等厚条纹与零光程差位置}
+\reportsubsection{调节方法与预期现象}
+\noindent（1）用单色扩展光先调出稀疏的等厚纹。沿同一方向缓慢移动 $M_1$，寻找纹线由弯变直再反弯的区间，记下条纹近直时的动镜位置和逼近方向。\par
+\noindent（2）在调节时保留单色条纹作参照。\par
+\noindent（3）用细调螺旋沿原方向极缓慢扫过候选位置。出现彩纹时，先辨认对比度最高的中央带，再跟踪两侧各色条纹。固定夹角继续平移动镜，彩纹组随之横移；当彩纹移出观察范围时，视场趋于均匀。\par
+
+离开中央带后，各波长的明暗位置错开，条纹对比度迅速下降。中央纹的明暗与分束膜相移和观察端有关，具体颜色、色序和条数依实见记录填写。
+
+\reportsubsection{读取零光程差位置}
+取视场内一个固定标记为参考点，保持楔角不变，把中央消色差条纹移到标记上，再记动镜读数。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\textbf{表1.白光干涉位置测量表}\par\smallskip
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{Y Y}
+\toprule
+测次 & $d/\mathrm{mm}$\\\midrule
+1 & 52.15208\\
+2 & 52.15193\\
+3 & 52.15196\\
+4 & 52.15188\\
+5 & 52.15230\\
+6 & 52.15202\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright 注：1.在完成数据检查后又多次测量以尽量消除误差\par
+\hspace{2em}2.第2，3，4次为正向移动测量，1，5，6次为反向移动测量
+\end{minipage}
+\end{center}
+
+\reportsection{红激光波长测量}
+\reportsubsection{计数操作与位移换算}
+恢复点源同心圆，选圆心为计数点，在等光程位置同一侧测量。先沿同一方向转动细调手轮以消除空程，记初始读数。随后继续同向转动，以明纹到下一明纹为一个完整周期，每计数50个周期记一次读数。设两次读数为 $D_1$、$D_2$，相差 $N$ 个完整周期，则
+\[
+2|D_2-D_1|=N\lambda,\qquad
+\boxed{\lambda=\frac{2|D_2-D_1|}{N}}.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\textbf{表2.条纹计数与动镜位移}\par\smallskip
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{Y Y Y Y}
+\toprule
+测次 & $D_1/\mathrm{mm}$ & $D_2/\mathrm{mm}$ & $\delta D/\mathrm{mm}$\\\midrule
+1 & 49.61937 & 49.63517 & 0.01580\\
+2 & 49.64012 & 49.65596 & 0.01584\\
+3 & 49.68926 & 49.70511 & 0.01585\\
+4 & 49.70834 & 49.72416 & 0.01582\\
+5 & 49.72508 & 49.74088 & 0.01580\\
+6 & 49.74808 & 49.76390 & 0.01582\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright $\delta D=D_2-D_1$
+\end{minipage}
+\end{center}
+
+\reportsubsection{位移平均值与统计不确定度}
+迈克尔逊干涉仪精度较高，本次计算暂不考虑仪器允差。对同向移动且计数间隔同为 $N$ 的六组位移 $\delta D_j$，平均值与 A 类标准不确定度为
+\[
+\begin{aligned}
+\overline{\delta D}&=\frac{1}{6}\sum_{j=1}^{6}\delta D_j=0.01582167\,\mathrm{mm},\\
+u_A(\overline{\delta D})&=\sqrt{\frac{\sum_{j=1}^{6}(\delta D_j-\overline{\delta D})^2}{6\times 5}}=8.33\times10^{-6}\,\mathrm{mm}.
+\end{aligned}
+\]
+每次计数 $N=50$，代入上节公式并按 $1\,\mathrm{mm}=10^6\,\mathrm{nm}$ 换算，得到
+\[
+\lambda=\frac{2|\overline{\delta D}|}{N}=632.87\,\mathrm{nm},\qquad
+u(\lambda)=\frac{2}{N}u_A(\overline{\delta D})=0.33\,\mathrm{nm}.
+\]
+测量结果为 $\boxed{\lambda=(632.87\pm0.33)\,\mathrm{nm}}$。与 He-Ne 激光器标准值 $632.8\,\mathrm{nm}$ 相差约 $0.067\,\mathrm{nm}$，相对偏差约为 $0.011\%$，偏差较小。
+
+\Needspace{8\baselineskip}
+
+\section*{\#.\enspace 进一步讨论}
+\subsection*{非定域抛物线的临界条件}
+屏平行于渐近锥的一条母线时，式\eqref{eq:conic} 的 $x^2$ 项消失。若 $L>0$ 且截线非退化，
+\begin{equation}
+A=0\quad\Longleftrightarrow\quad
+\boxed{2c|\sin\theta|=|k|\lambda}\quad\Longleftrightarrow\quad e=1.
+\end{equation}
+取 $0<\theta<\pi/2$，则 $\sin\theta=a/c$、$\cos\theta=b/c$。抛物线方程为
+\[
+y^2=\frac{2Lb}{a}(x-x_v),\qquad
+x_v=\frac{ab}{2L}+\frac{L(a^2-b^2)}{2ab}.
+\]
+调节时先恢复点源椭圆纹，再小幅转动定镜或屏面，并改变动镜位置，把同一级条纹沿闭合、临界、开放的方向跟踪。
+
+\endgroup
+\end{document}
