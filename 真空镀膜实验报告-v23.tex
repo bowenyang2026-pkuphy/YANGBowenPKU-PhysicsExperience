@@ -1,0 +1,538 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 或 Tectonic 编译。操作步骤依据《真空镀膜实验课堂文字稿》。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[left=22mm,right=22mm,top=21mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{amsmath,graphicx}
+\usepackage{array,tabularx,booktabs}
+\usepackage{fancyhdr,lastpage,caption}
+\usepackage[hidelinks]{hyperref}
+\XeTeXgenerateactualtext=1
+
+\captionsetup{font=normalsize,labelfont=bf,textfont=bf,labelsep=quad,skip=4pt,hypcap=false}
+\newcommand{\blank}[1]{\rule{#1}{0.35pt}}
+% 填写封面信息时直接改下列命令的第二个花括号。
+\newcommand{\experimentNumber}{26}
+\newcommand{\studentName}{杨博文}
+\newcommand{\studentAffiliation}{北京大学物理学院}
+\newcommand{\studentID}{2600011318}
+\newcommand{\studentGroup}{四下 5 组 4 号}
+\newcommand{\experimentDate}{2026 年 12 月 3 日}
+\newcommand{\reportDate}{2026 年 12 月 4 日}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 实验 \experimentNumber\quad 真空镀膜}
+\fancyhead[R]{\small \studentName\quad \studentID}
+\fancyfoot[L]{{\zihao{6} 签名：}\blank{15mm}}
+\fancyfoot[R]{\small \thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{20bp}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.23em}
+\setlength{\tabcolsep}{5pt}
+\ctexset{
+  section = {name = {,.}, number = \arabic{section},
+             format = \large\bfseries, aftername = \hspace{0.5em}, beforeskip = 0.8em, afterskip = 0.35em},
+  subsection = {format = \normalsize\bfseries, aftername = \hspace{0.5em},
+                beforeskip = 0.65em, afterskip = 0.2em}
+}
+\newcommand{\step}[1]{\item \textbf{#1}\enspace}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\thispagestyle{empty}
+\vspace*{26mm}
+\begin{center}
+  {\zihao{1}\bfseries 真空镀膜\par}
+  \vspace{2.8mm}
+  {\zihao{3} 实验 \experimentNumber\quad 实验报告\par}
+  \vspace{19.4mm}
+
+  \begin{minipage}[t]{81.3mm}
+    \linespread{1}\fontsize{15bp}{20.7bp}\selectfont
+    \begin{tabular}{@{}l@{\hspace{5bp}}l@{}}
+      1. & 第1次实验 \\
+      2. & 第2次实验 \\
+      3. & 数据处理与分析 \\
+      4. & 真空条件与平均自由程 \\
+      \#. & 进一步讨论
+    \end{tabular}
+  \end{minipage}\par
+
+  \vspace{33.47mm}
+  {\linespread{1}\fontsize{15bp}{19.8bp}\selectfont
+   \begin{tabular}{@{}c@{}}
+     \studentName \\
+     \studentAffiliation \\
+     \studentID \\
+     \studentGroup \\
+     实验日期\quad \experimentDate \\
+     报告完成日期\quad \reportDate
+   \end{tabular}\par}
+\end{center}
+\clearpage
+\linespread{1.07}\selectfont
+
+\section{第1次实验}
+
+\subsection{准备工作}
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{绕制加热器}
+  考虑钼具有熔点高、延展性好的特点。取直钼丝，用砂纸打磨氧化层，沿螺丝的螺纹绕 \(12\) 圈。线圈疏密尽量均匀，两端各留一段引线。弯曲两末端，使其均与螺线中心线平行，平行段与螺线等距。旋出螺丝。
+
+  \step{固定铜丝}
+  用钳子剪取约 \(3\,\mathrm{cm}\) 的纯铜丝，对称对折。用钳子微调开口宽度，通过略微改变加热器螺距来改变绕行半径，将折好的铜丝卡在钼丝线圈内。确认铜丝两端都在加热区内，轻晃加热器时铜丝不会滑落。
+
+  \step{准备玻片和内筒}
+  剪取衬纸，用镊子取方形玻片并置于衬纸上，放于载物台上。准备一片比视窗略大的透明塑料片，装在内筒与铁筒之间的视窗处，便于观察。
+\end{enumerate}
+
+\subsection{放气装样和抽真空}
+注：所有按钮都需长按。
+
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{放气并打开外筒}
+  开机并选择“蒸发模式”，内外压强平衡时取下玻璃外筒。
+
+  \step{接电极和密封}
+  把钼丝加热器固定在选定的一对电极上。靠操作侧为第一对。将加热区和玻片尽量对准载物台中央，测量加热区至玻片受镀面的距离，检查两端引线互不接触。刷净橡胶密封圈附近及玻璃外筒下沿，将外筒居中放正。注意避免磕碰导致的漏气。
+
+  \step{依次启动两台泵}
+  先启动机械泵，压强降至 \(10\,\mathrm{Pa}\) 以下后启动分子泵，等待转速上升并稳定。
+
+  \step{记录抽气数据}
+  保持两台泵运行，分子泵转速稳定后开始计时并记下 \(t=0\) 的压强，每隔 \(30\,\mathrm{s}\) 读一次真空计，持续至 \(20\,\mathrm{min}\)。
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{第1次抽真空压强记录}
+\label{tab:pumpdown}
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\linewidth}{@{}p{15mm}Y@{\hspace{8mm}}p{15mm}Y@{}}
+\toprule
+$t/\mathrm{s}$ & $P_1/\mathrm{Pa}$ & $t/\mathrm{s}$ & $P_1/\mathrm{Pa}$ \\
+\midrule
+0 & 0.012 & 630 & 0.0030 \\
+30 & 0.0092 & 660 & 0.0029 \\
+60 & 0.0082 & 690 & 0.0028 \\
+90 & 0.0075 & 720 & 0.0027 \\
+120 & 0.0069 & 750 & 0.0026 \\
+150 & 0.0063 & 780 & 0.0025 \\
+180 & 0.0060 & 810 & 0.0025 \\
+210 & 0.0055 & 840 & 0.0024 \\
+240 & 0.0052 & 870 & 0.0023 \\
+270 & 0.0049 & 900 & 0.0023 \\
+300 & 0.0046 & 930 & 0.0022 \\
+330 & 0.0044 & 960 & 0.0022 \\
+360 & 0.0042 & 990 & 0.0021 \\
+390 & 0.0040 & 1020 & 0.0021 \\
+420 & 0.0038 & 1050 & 0.0020 \\
+450 & 0.0037 & 1080 & 0.0020 \\
+480 & 0.0035 & 1110 & 0.0019 \\
+510 & 0.0034 & 1140 & 0.0019 \\
+540 & 0.0033 & 1170 & 0.0019 \\
+570 & 0.0032 & 1200 & 0.0018 \\
+600 & 0.0031 &  &  \\
+\bottomrule
+\end{tabularx}\par
+\raggedright
+稳定转速 \(\Omega=51\,060\,\mathrm{RPM}\)。\par
+\endgroup
+\end{minipage}\par
+
+\subsection{预蒸发}
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{确认蒸发联锁条件}
+  先选“蒸发 1”中的“用旋钮调节”，把调节加热电流的旋钮逆时针拧到底，使电流归零。待压强降至 \(8\times10^{-3}\,\mathrm{Pa}\) 以下，选择“蒸发 1”。
+
+  \step{预蒸发并记录}
+  调节电流至 \(5\,\mathrm{A}\)，记录读数，填入表~\ref{tab:preevaporation}。
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{第1次预蒸发阶段压强记录}
+\label{tab:preevaporation}
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\linewidth}{@{}p{15mm}Y@{\hspace{8mm}}p{15mm}Y@{}}
+\toprule
+$t/\mathrm{s}$ & $P/\mathrm{Pa}$ & $t/\mathrm{s}$ & $P/\mathrm{Pa}$ \\
+\midrule
+0 & 0.0018 & 60 & 0.0031 \\
+3 & 0.0036 & 63 & 0.0031 \\
+6 & 0.0054 & 66 & 0.0031 \\
+7 & 0.0056 & 69 & 0.0032 \\
+9 & 0.0048 & 72 & 0.0032 \\
+12 & 0.0046 & 75 & 0.0033 \\
+15 & 0.0043 & 78 & 0.0033 \\
+18 & 0.0041 & 81 & 0.0033 \\
+21 & 0.0037 & 84 & 0.0033 \\
+24 & 0.0034 & 87 & 0.0033 \\
+27 & 0.0032 & 90 & 0.0034 \\
+30 & 0.0031 & 93 & 0.0034 \\
+33 & 0.0031 & 96 & 0.0034 \\
+36 & 0.0030 & 99 & 0.0034 \\
+39 & 0.0030 & 102 & 0.0034 \\
+42 & 0.0030 & 105 & 0.0035 \\
+45 & 0.0030 & 108 & 0.0035 \\
+48 & 0.0030 & 111 & 0.0035 \\
+51 & 0.0030 & 114 & 0.0035 \\
+54 & 0.0030 & 117 & 0.0035 \\
+57 & 0.0031 & 120 & 0.0035 \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\end{minipage}\par
+
+\subsection{蒸发镀膜}
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{镀膜并观察视窗}
+  阶梯调节电流，先至 \(10\,\mathrm{A}\) 再至 \(20\,\mathrm{A}\)，以防铜熔化短路导致电流大幅增大。持续 \(25\,\mathrm{s}\)，观察视窗透明度是否变化，检查钼丝加热器是否异常、铜丝是否滑落。
+
+  \step{停加热并读取最大压强}
+  镀膜结束时将加热电流调为零，同时读取真空计。将关闭加热电流时的压强记为镀膜过程的最大压强 \(P_{\max}\)，填入表~\ref{tab:evaporation}。
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{第1次预蒸发压强记录}
+\label{tab:evaporation}
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\linewidth}{@{}p{15mm}Y@{\hspace{8mm}}p{15mm}Y@{}}
+\toprule
+$t/\mathrm{s}$ & $P/\mathrm{Pa}$ & $t/\mathrm{s}$ & $P/\mathrm{Pa}$ \\
+\midrule
+0 & 0.018 & 13 & 0.073 \\
+1 & 0.021 & 14 & 0.076 \\
+2 & 0.024 & 15 & 0.076 \\
+3 & 0.024 & 16 & 0.078 \\
+4 & 0.028 & 17 & 0.078 \\
+5 & 0.037 & 18 & 0.080 \\
+6 & 0.037 & 19 & 0.084 \\
+7 & 0.046 & 20 & 0.084 \\
+8 & 0.051 & 21 & 0.086 \\
+9 & 0.051 & 22 & 0.088 \\
+10 & 0.060 & 23 & 0.088 \\
+11 & 0.065 & 24 & 0.088 \\
+12 & 0.069 & 25 & 0.088 \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\end{minipage}\par
+
+以手机秒表开始前 \(5\,\mathrm{s}\) 为 \(t=0\)，逐秒读取视频中真空计的显示值，至秒表显示 \(20\,\mathrm{s}\)。末帧对应的压强为 \(0.088\,\mathrm{Pa}\)，此时仪器仍在加热。
+
+
+\subsection{冷却、停泵和取样}
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{在抽气状态下冷却}
+  电流归零后，两台泵继续运行。抽真空期间避免推、掰或敲击玻璃外筒。
+
+  \step{停泵放气}
+  冷却 \(5\,\mathrm{min}\) 后关闭分子泵，机械泵继续运转。转速归零后先关机械泵，再打开放气阀。
+
+  \step{取样和恢复装置}
+  等内外压强平衡后取下玻璃外筒，避开与加热器相连的金属件，待样品充分冷却后取出玻片。
+\end{enumerate}
+
+\section{第2次实验}
+第2次实验中，大多数操作不变。换接第二对电极，抽真空至与第1次实验 \(20\,\mathrm{min}\) 时相同的真空度。选择“蒸发 2”并改用“触摸屏调节”，预蒸发和镀膜分别输入 \(5\,\mathrm{A}\)、\(20\,\mathrm{A}\)。按合作者建议，蒸发延长至 \(30\,\mathrm{s}\) 以改变镀膜效果，冷却延长至 \(10\,\mathrm{min}\)。
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{第2次抽真空压强记录}
+\label{tab:pumpdown2}
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\linewidth}{@{}p{15mm}Y@{\hspace{8mm}}p{15mm}Y@{}}
+\toprule
+$t/\mathrm{s}$ & $P_2/\mathrm{Pa}$ & $t/\mathrm{s}$ & $P_2/\mathrm{Pa}$ \\
+\midrule
+0 & 0.0091 & 420 & 0.0030 \\
+30 & 0.0079 & 450 & 0.0028 \\
+60 & 0.0071 & 480 & 0.0027 \\
+90 & 0.0063 & 510 & 0.0026 \\
+120 & 0.0057 & 540 & 0.0025 \\
+150 & 0.0052 & 570 & 0.0025 \\
+180 & 0.0048 & 600 & 0.0023 \\
+210 & 0.0044 & 630 & 0.0023 \\
+240 & 0.0041 & 660 & 0.0022 \\
+270 & 0.0039 & 690 & 0.0021 \\
+300 & 0.0037 & 720 & 0.0020 \\
+330 & 0.0035 & 750 & 0.0020 \\
+360 & 0.0033 & 780 & 0.0019 \\
+390 & 0.0031 & 810 & 0.0018 \\
+\bottomrule
+\end{tabularx}\par
+\raggedright
+稳定转速 \(\Omega=51\,000\,\mathrm{RPM}\)。\par
+\endgroup
+\end{minipage}\par
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{第2次预蒸发阶段压强记录}
+\label{tab:preevaporation2}
+\begingroup
+\small
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\linewidth}{@{}p{15mm}Y@{\hspace{8mm}}p{15mm}Y@{}}
+\toprule
+$t/\mathrm{s}$ & $P/\mathrm{Pa}$ & $t/\mathrm{s}$ & $P/\mathrm{Pa}$ \\
+\midrule
+0 & 0.0017 & 63 & 0.0050 \\
+3 & 0.0017 & 66 & 0.0051 \\
+6 & 0.0017 & 69 & 0.0051 \\
+9 & 0.0017 & 72 & 0.0052 \\
+12 & 0.0066 & 75 & 0.0052 \\
+15 & 0.0092 & 78 & 0.0052 \\
+18 & 0.0089 & 81 & 0.0052 \\
+21 & 0.0076 & 84 & 0.0052 \\
+24 & 0.0068 & 87 & 0.0052 \\
+27 & 0.0063 & 90 & 0.0051 \\
+30 & 0.0057 & 93 & 0.0051 \\
+33 & 0.0049 & 96 & 0.0050 \\
+36 & 0.0047 & 99 & 0.0050 \\
+39 & 0.0044 & 102 & 0.0049 \\
+42 & 0.0042 & 105 & 0.0049 \\
+45 & 0.0041 & 108 & 0.0048 \\
+48 & 0.0042 & 111 & 0.0047 \\
+51 & 0.0043 & 114 & 0.0047 \\
+54 & 0.0046 & 117 & 0.0046 \\
+57 & 0.0047 & 120 & 0.0046 \\
+60 & 0.0049 &  &  \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\end{minipage}\par
+
+\section{数据处理与分析}
+\subsection{两次抽气的压强随时间变化图}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/table-1-pumpdown-fit-v7.pdf}
+    \captionof{figure}{第1次抽真空}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/table-4-pumpdown-fit-v7.pdf}
+    \captionof{figure}{第2次抽真空}
+  \end{minipage}
+\end{minipage}\par
+
+\begingroup
+\linespread{1.0}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\ctexset{
+  section = {beforeskip = 0.5em, afterskip = 0.25em},
+  subsection = {beforeskip = 0.45em, afterskip = 0.15em}
+}
+\subsection{坐标变换与两次抽气结果比较}
+
+设 \(S\) 为真空室处的有效抽速，泵抽走气体的通量为 \(Sp\)，漏气和器壁放气补充的气体通量为 \(Q\)，则
+\[
+  V\frac{\mathrm dp}{\mathrm dt}=-Sp+Q
+  \quad\Longrightarrow\quad
+  \frac{\mathrm dp}{\mathrm dt}=-ap+b,\qquad
+  a=\frac{S}{V},\quad b=\frac{Q}{V}.
+\]
+
+\begin{list}{\labelitemi}{%
+  \setlength{\leftmargin}{\leftmargini}%
+  \setlength{\topsep}{2pt}%
+  \setlength{\partopsep}{0pt}%
+  \setlength{\itemsep}{2pt}%
+  \setlength{\parsep}{0pt}%
+}
+  \item \textbf{抽气项 \(-ap\)。} 温度和有效抽速近似不变时，压强越高，分子越密，每秒到达泵口并被抽走的分子就越多。短时间 \(\Delta t\) 内，泵抽掉的分子约占室内总数的 \(S\Delta t/V\)，因此单看抽气，压强也降低原值的这一比例，即 \(\Delta p\approx -(S/V)p\,\Delta t\)。\(a=S/V\) 表示抽气造成的相对降压速率。
+  \item \(b\) 是补充气体造成的升压速率，单位为 \(\mathrm{Pa\,s^{-1}}\)。气体可来自密封处的外漏，也可来自器壁释放的吸附气体。
+\end{list}
+
+分子泵转速稳定后，可把 \(a\) 和 \(b\) 视为常数。
+
+令 \(p_\infty=b/a\)，\(p_0=p(0)\)。由 \(\mathrm d(p-p_\infty)/\mathrm dt=-a(p-p_\infty)\) 积分，得
+\[
+  p(t)=p_\infty+(p_0-p_\infty)e^{-at}.
+\]
+
+\textbf{五点中心差分拟合。} 对表~\ref{tab:pumpdown}和表~\ref{tab:pumpdown2}中的相邻压强读数，取采样间隔 \(h=30\,\mathrm{s}\)，以 \(p_i=p(t_i)\) 记第 \(i\) 个读数。用前后各两个读数估计 \(t_i\) 处的压强变化率
+\[
+  D_i=\frac{p_{i-2}-8p_{i-1}+8p_{i+1}-p_{i+2}}{12h}.
+\]
+按 \(D_i=-ap_i+b\) 作线性拟合，两次分别使用 \(37\) 个和 \(24\) 个中心差分点，得
+\[
+\begin{aligned}
+  \text{第1次：}\quad a_1 &= 3.49\times10^{-3}\,\mathrm{s^{-1}},
+   & b_1 &= 6.68\times10^{-6}\,\mathrm{Pa\,s^{-1}} & (R^2&=0.951),\\
+  \text{第2次：}\quad a_2 &= 4.71\times10^{-3}\,\mathrm{s^{-1}},
+   & b_2 &= 8.86\times10^{-6}\,\mathrm{Pa\,s^{-1}} & (R^2&=0.951).
+\end{aligned}
+\]
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.9\linewidth]{figures/两次抽气五点差分与边缘偏差-v14.pdf}
+\captionof{figure}{两次抽气的五点差分拟合与边缘偏差}
+\label{fig:five-point-pumpdown}
+\end{minipage}\par
+
+第二次抽气在相同压强区间内也更快。由 \(3.0\times10^{-3}\,\mathrm{Pa}\) 降至 \(1.8\times10^{-3}\,\mathrm{Pa}\)，第一次用时 \(570\,\mathrm{s}\)，第二次用时 \(390\,\mathrm{s}\)，缩短约 32\%。一种可能的原因是第二次抽气时器壁放气较少。 第一次抽气过程中，真空室内壁吸附的水蒸气等气体逐渐解吸并被抽走。如果两次实验之间开筒时间较短，内壁重新吸附的气体可能较少。第二次抽气时，器壁补充到气相中的气体随之减少，即使有效抽速相近，压强也能下降得更快。
+
+\subsection{预加热压强变化}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/table-2-preheat-pressure.pdf}
+    \captionof{figure}{第1次预加热}
+    \label{fig:preheat-pressure1}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/table-5-preheat-pressure.pdf}
+    \captionof{figure}{第2次预加热}
+    \label{fig:preheat-pressure2}
+  \end{minipage}
+\end{minipage}\par
+
+\textbf{15\,s 的尖峰}可能来自钼丝和铜丝升温后，表面吸附的气体集中解吸。容易解吸的气体逐渐减少后，抽气占上风，压强在 \(45\,\mathrm{s}\) 降至 \(4.1\times10^{-3}\,\mathrm{Pa}\)。\textbf{45\,s 后的缓慢回升}可能来自热量逐渐传到电极或附近部件，引起较迟的放气。若有效抽速近似不变，从 \(45\,\mathrm{s}\) 左右的谷值到 \(72\text{--}87\,\mathrm{s}\) 的平台，气体输入量约增加了 \textbf{27\%}，与一次放气脉冲结束后的走势不同。
+
+两次预加热都设为 \(5\,\mathrm{A}\)，但第二次更换了电极并改用触摸屏调节。实际升温过程可能因电流上升过程、电阻和热接触不同而改变。有可能\textbf{二次既有更强的初始放气，也有更明显的延迟放气}。
+
+\subsection{加热压强变化}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.45\linewidth]{figures/table-3-heating-pressure.pdf}
+\captionof{figure}{第1次加热}
+\label{fig:heating-pressure1}
+\end{minipage}\par
+
+第1次实验 \(P_{\max}=8.8\times10^{-2}\,\mathrm{Pa}\)。
+
+\newpage
+\section{真空条件与平均自由程}
+
+\subsection{估算镀膜所需的压强上限}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{加热区至玻片距离的测量}
+\label{tab:source-distance}
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\(X_1/\mathrm{cm}\) & \(X_2/\mathrm{cm}\) \\
+\midrule
+7.84 & 3.00 \\
+\bottomrule
+\end{tabularx}\par
+\raggedright
+注：\(L=X_1-X_2=4.84\,\mathrm{cm}\)。\par
+\endgroup
+\end{minipage}\par
+
+令 \(L=0.0484\,\mathrm m\) 为铜丝蒸发区至玻片受镀面的距离。按教材式（26.1），以残余空气的硬球模型估算平均自由程。
+\[
+  \lambda=\frac{k_{\mathrm B}T}{\sqrt{2}\,\pi d^2 P}
+         =\frac{C}{P},
+  \qquad
+  C=\frac{k_{\mathrm B}T}{\sqrt{2}\,\pi d^2}.
+\]
+取室温 \(T=293\,\mathrm K\) 和空气的等效碰撞直径 \(d\approx3.7\times10^{-10}\,\mathrm m\)，得 \(C\approx6.7\times10^{-3}\,\mathrm{Pa\,m}\)。
+
+在距离 \(L\) 内的平均碰撞次数约为 \(L/\lambda\)。要求 \(\lambda\ge 10L\)，使平均碰撞次数至多约为 \(0.1\)，相应的压强上限为
+\[
+  P_{\mathrm{lim}}=\frac{C}{10L}
+  \approx\frac{6.7\times10^{-3}\,\mathrm{Pa\,m}}{10\times0.0484\,\mathrm m}
+  \approx1.4\times10^{-2}\,\mathrm{Pa}.
+\]
+课堂机台的蒸发联锁阈值 \(8.0\times10^{-3}\,\mathrm{Pa}\) 对应平均自由程约 \(0.84\,\mathrm m\)，约为 \(17L\)，对应平均碰撞次数 \(L/\lambda\approx0.058\)，满足所取的低碰撞条件。
+
+\subsection{用镀膜最大压强估算铜蒸气的平均自由程}
+取第 3.4 节记录的最大压强 \(P_{\max}=8.8\times10^{-2}\,\mathrm{Pa}\)，并以铜的熔点 \(T_{\mathrm m}=1357.77\,\mathrm K\) 近似蒸发源温度。按教材式（26.1）的同种硬球近似，取铜原子直径 \(d_{\mathrm{Cu}}=2.551\times10^{-10}\,\mathrm m\)。
+\[
+  \lambda_{\mathrm{peak}}
+  \approx\frac{k_{\mathrm B}T_{\mathrm m}}{\sqrt{2}\,\pi d_{\mathrm{Cu}}^2P_{\max}}
+  \approx\frac{6.48\times10^{-2}\,\mathrm{Pa\,m}}{8.8\times10^{-2}\,\mathrm{Pa}}
+  \approx0.74\,\mathrm m.
+\]
+取 \(L=0.0484\,\mathrm m\)，得 \(\lambda_{\mathrm{peak}}/L\approx15\)，在距离 \(L\) 内的平均碰撞次数为
+\[
+  \frac{L}{\lambda_{\mathrm{peak}}}
+  \approx\frac{0.0484\,\mathrm m}{0.74\,\mathrm m}
+  \approx0.066.
+\]
+在上述近似下，平均碰撞次数低于 \(0.1\)，满足所取的低碰撞判据。实际镀膜时，铜原子与残余气体的碰撞还取决于残余气体的成分和碰撞截面。
+
+\section*{\#.\hspace{0.5em}进一步讨论}
+
+\begin{enumerate}
+  \setlength{\itemsep}{0.18em}
+  \setlength{\parsep}{0pt}
+  \step{两次实验中加热器的阻值}\par
+  \noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{两次实验的加热器电阻}
+  \label{tab:heater-resistances}
+  \small
+  \begin{tabularx}{\linewidth}{@{}YY@{}}
+    \toprule
+    \(R_1/\Omega\) & \(R_2/\Omega\) \\
+    \midrule
+    0.67 & 0.88 \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}\par
+  \(R_1\) 和 \(R_2\) 均用万用表的电阻挡测量。熔化的铜桥接电阻丝的一部分，使该段近似短路。实验中观察到第1次被桥接的电阻丝较长，与测得的 \(R_1<R_2\) 一致。
+
+  \step{测量镀膜成品的电阻值}
+  用万用表测量方形样品两个对角之间的电阻，两次均在相同的边缘位置放置表笔。表笔接触玻璃面时没有有效读数，接触镀膜面时有有效读数。
+
+  生成的氧化铜电阻率较高，氧化也会消耗金属铜，减小有效导电厚度，两种效应均可使电阻升高。在测量几何和材料状态相同的情况下，铜膜越薄，电阻也越大。
+
+  \noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{两次镀膜成品的对角电阻}
+  \label{tab:film-resistances}
+  \small
+  \begin{tabularx}{\linewidth}{@{}YY@{}}
+    \toprule
+    \(r_1/\Omega\) & \(r_2/\Omega\) \\
+    \midrule
+    3.93 & 12.86 \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}\par
+  第2次镀膜时间由 \(25\,\mathrm{s}\) 延长至 \(30\,\mathrm{s}\)，测得的对角电阻约为第1次的 \(3.27\) 倍。
+\end{enumerate}
+
+
+\endgroup
+\end{document}
